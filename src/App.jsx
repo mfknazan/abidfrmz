@@ -165,11 +165,11 @@ const PORTFOLIO_CONFIG = {
   fullName: 'Abid Khan',
   title: 'Creative Video Editor & Visual Storyteller',
   location: 'AVAILABLE WORLDWIDE / REMOTE',
-  email: 'abid@abidfrmz.com', // Replace with your actual email address
+  email: 'abidfrmz@gmail.com', // Replace with your actual email address
   socials: [
-    { label: 'INSTAGRAM', handle: '@abidfrmz', url: 'https://instagram.com' },
-    { label: 'FACEBOOK', handle: 'Abid Khan', url: 'https://facebook.com' },
-    { label: 'TWITTER', handle: '@abidfrmz', url: 'https://twitter.com' }
+    { label: 'INSTAGRAM', handle: '@abidfrmz', url: 'https://www.instagram.com/abidfrmz' },
+    { label: 'FACEBOOK', handle: 'Abid Khan', url: 'https://www.facebook.com/abid.frmz' },
+    { label: 'TWITTER', handle: '@abidfrmz', url: 'https://x.com/abidfrmz' }
   ],
   profileImage: './Image 01.jpg', // Your uploaded studio portrait (Image 01.jpg)
   biography:
