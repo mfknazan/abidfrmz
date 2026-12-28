@@ -2962,114 +2962,64 @@ function App() {
                     ))}
                   </div>
                 </div>
+{/* Quick WhatsApp Message Box */}
+                <div className="lg:col-span-5 relative flex flex-col justify-between border border-[#F3F1ED]/20 bg-[#080808] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                  {/* Minimal Corner Framing Marks */}
+                  <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 border-b border-r border-[#F3F1ED]/60" />
 
-                {/* Quick Project Brief Form */}
-                {/* Quick WhatsApp Message Box */}
-                <div className="lg:col-span-5 border border-[#F3F1ED]/15 bg-[#080808] p-6 sm:p-8">
-                  <span className="font-mono text-xs tracking-[0.22em] text-[#999999] uppercase">
-                    MESSAGE ON WHATSAPP
-                  </span>
+                  <div>
+                    <div className="flex items-center justify-between border-b border-[#F3F1ED]/12 pb-4">
+                      <span className="font-mono text-[10px] tracking-[0.24em] text-[#999999] uppercase">
+                        DIRECT MESSAGE // WHATSAPP
+                      </span>
+                      <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#F3F1ED] uppercase">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        ONLINE
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F3F1ED]">
+                      Brief your edit.
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+                      Drop your idea below and hit send—it opens straight in WhatsApp.
+                    </p>
+                  </div>
 
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
                       const whatsappNumber = '8801346967386'; // Replace with your WhatsApp number (no + or spaces)
                       const text = encodeURIComponent(
-                        `Hi Abid, I'm ${inquiryForm.name || 'a client'}.\n\nProject details: ${inquiryForm.brief}`
+                        `Hi Abid,\n\n${inquiryForm.brief}`
                       );
                       window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
                     }}
-                    className="mt-6 space-y-4"
+                    className="mt-7 flex flex-col gap-5"
                   >
-                    <div>
-                      <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                        YOUR NAME / STUDIO
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={inquiryForm.name}
-                        onChange={(e) =>
-                          setInquiryForm((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                        placeholder="Name or Production House"
-                        className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                        TELL ME ABOUT YOUR VIDEO
-                      </label>
-                      <textarea
-                        rows={4}
-                        required
-                        value={inquiryForm.brief}
-                        onChange={(e) =>
-                          setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
-                        }
-                        placeholder="What kind of video do you need edited and when do you need it?"
-                        className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                      />
-                    </div>
+                    <textarea
+                      rows={5}
+                      required
+                      value={inquiryForm.brief}
+                      onChange={(e) =>
+                        setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
+                      }
+                      placeholder="Short-form reels, long-form video, timeline, or links..."
+                      className="w-full resize-none border border-[#F3F1ED]/15 bg-[#111111]/80 p-4 text-sm leading-relaxed text-[#F3F1ED] placeholder:text-[#999999]/60 focus:border-[#F3F1ED] focus:bg-[#111111] focus:outline-none transition-colors"
+                    />
 
                     <button
                       type="submit"
-                      className="flex w-full items-center justify-center gap-2 border border-[#F3F1ED] bg-[#F3F1ED] py-3.5 font-mono text-xs tracking-[0.2em] text-[#080808] hover:bg-transparent hover:text-[#F3F1ED] transition-colors uppercase cursor-pointer"
+                      className="group flex w-full items-center justify-between border border-[#F3F1ED] bg-[#F3F1ED] px-6 py-4 font-mono text-xs font-medium tracking-[0.2em] text-[#080808] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-transparent hover:text-[#F3F1ED] cursor-pointer"
                     >
-                      <Send className="h-3.5 w-3.5" />
-                      <span>SEND ON WHATSAPP</span>
+                      <span>START WHATSAPP CHAT</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                   </form>
                 </div>
-              </div>
-
-              {/* Footer Colophon */}
-              <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F3F1ED]/12 pt-8 font-mono text-[11px] tracking-[0.2em] text-[#999999] uppercase">
-                <span>
-                  © {new Date().getFullYear()} {config.brandName} — {config.fullName}
-                </span>
-                <span>ALL FRAMES RESERVED // EDITORIAL PORTFOLIO</span>
-              </footer>
-            </div>
-          </section>
-        </main>
-      )}
-
-      {/* Profile Portrait Replacement Modal */}
-      <MediaReplaceModal
-        isOpen={profileModalOpen}
-        onClose={() => setProfileModalOpen(false)}
-        title="Replace Portrait Photo (Image 01.jpg)"
-        accept="image/*"
-        currentUrl={config.profileImage}
-        onApply={(newUrl) => {
-          setProfileLoadError(false);
-          updateConfigAndSave((prev) => ({ ...prev, profileImage: newUrl }));
-        }}
-      />
-
-      {/* Social Media Handle & Profile URL Modal */}
-      {editingSocialIndex !== null && config.socials[editingSocialIndex] && (
-        <div
-          onClick={() => setEditingSocialIndex(null)}
-          className="fixed inset-0 z-[125] flex items-end sm:items-center justify-center bg-[#080808]/85 backdrop-blur-md p-0 sm:p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg border-t sm:border border-[#F3F1ED]/25 bg-[#111111] p-6 sm:p-8 text-[#F3F1ED] shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-[#F3F1ED]/12 pb-3">
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#999999] uppercase">
-                EDIT {config.socials[editingSocialIndex].label} ACCOUNT
-              </span>
-              <button
-                type="button"
-                onClick={() => setEditingSocialIndex(null)}
-                className="border border-[#F3F1ED]/20 p-2 text-[#F3F1ED] hover:bg-[#F3F1ED] hover:text-[#080808] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
             </div>
 
             <div className="mt-5 space-y-4">
