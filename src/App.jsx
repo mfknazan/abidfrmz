@@ -1545,14 +1545,6 @@ function ProjectCard({
           isReel ? 'aspect-[9/16]' : 'aspect-video'
         } w-full overflow-hidden border border-[#F3F1ED]/15 bg-[#111111]`}
       >
-        <img
-          src={project.thumbnailUrl}
-          alt={project.title}
-          loading="lazy"
-          className={`h-full w-full object-cover transition-all duration-700 ease-out ${
-            isHovering && !isEditMode ? 'scale-105 opacity-20' : 'scale-100 opacity-95'
-          }`}
-        />
 
         {/* Silent Lazy Hover Video Preview (Desktop) */}
         {resolvedPreviewSrc && (
@@ -1563,9 +1555,9 @@ function ProjectCard({
             muted
             loop
             playsInline
-            preload="none"
+            preload="metadata"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-              isHovering && !isEditMode ? 'opacity-100' : 'opacity-0'
+              isHovering && !isEditMode ? 'opacity-100' : 'opacity-95'
             }`}
           />
         )}
