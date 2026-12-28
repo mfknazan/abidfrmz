@@ -2940,7 +2940,7 @@ function App() {
                 </div>
 
 {/* Quick WhatsApp Message Box */}
-                <div className="lg:col-span-5 relative flex flex-col justify-between border border-[#F3F1ED]/20 bg-[#080808] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                <div className="lg:col-span-5 relative flex flex-col justify-between border border-[#F3F1ED]/20 bg-[#080808] p-7 sm:p-10">
                   {/* Minimal Corner Framing Marks */}
                   <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#F3F1ED]/60" />
                   <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#F3F1ED]/60" />
