@@ -1214,7 +1214,6 @@ function CinemaVideoPlayer({
           key={resolvedSrc}
           ref={videoRef}
           src={resolvedSrc}
-          poster={posterUrl}
           playsInline
           preload="auto"
           onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
