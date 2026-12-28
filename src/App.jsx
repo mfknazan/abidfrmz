@@ -2973,7 +2973,7 @@ function App() {
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      const whatsappNumber = '88011346967386'; // Replace with your WhatsApp number (no + or spaces)
+                      const whatsappNumber = '8801346967386'; // Replace with your WhatsApp number (no + or spaces)
                       const text = encodeURIComponent(
                         `Hi Abid, I'm ${inquiryForm.name || 'a client'}.\n\nProject details: ${inquiryForm.brief}`
                       );
