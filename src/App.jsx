@@ -2963,101 +2963,63 @@ function App() {
                   </div>
                 </div>
 
-                {/* Quick Project Brief Form */}
-                <div className="lg:col-span-5 border border-[#F3F1ED]/15 bg-[#080808] p-6 sm:p-8">
-                  <span className="font-mono text-xs tracking-[0.22em] text-[#999999] uppercase">
-                    SEND A MESSAGE
-                  </span>
+{/* Quick WhatsApp Message Box */}
+                <div className="lg:col-span-5 relative flex flex-col justify-between border border-[#F3F1ED]/20 bg-[#080808] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                  {/* Minimal Corner Framing Marks */}
+                  <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[#F3F1ED]/60" />
+                  <span className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 border-b border-r border-[#F3F1ED]/60" />
 
-                  {inquirySent ? (
-                    <div className="mt-8 border border-[#F3F1ED]/25 p-6">
-                      <p className="font-display text-xl font-bold text-[#F3F1ED]">
-                        Message Ready for {config.fullName}
-                      </p>
-                      <p className="mt-2 text-sm text-[#999999]">
-                        Your email app has been opened, or you can email{' '}
-                        <span className="text-[#F3F1ED]">{config.email}</span> directly.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setInquirySent(false)}
-                        className="mt-5 border border-[#F3F1ED]/30 px-4 py-2 font-mono text-xs tracking-[0.18em] text-[#F3F1ED] cursor-pointer"
-                      >
-                        SEND ANOTHER MESSAGE
-                      </button>
+                  <div>
+                    <div className="flex items-center justify-between border-b border-[#F3F1ED]/12 pb-4">
+                      <span className="font-mono text-[10px] tracking-[0.24em] text-[#999999] uppercase">
+                        DIRECT MESSAGE // WHATSAPP
+                      </span>
+                      <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#F3F1ED] uppercase">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        ONLINE
+                      </span>
                     </div>
-                  ) : (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const subject = encodeURIComponent(
-                          `Editing Inquiry from ${inquiryForm.name || 'Client'}`
-                        );
-                        const body = encodeURIComponent(
-                          `Name: ${inquiryForm.name}\nEmail: ${inquiryForm.email}\n\nProject Brief:\n${inquiryForm.brief}`
-                        );
-                        window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
-                        setInquirySent(true);
-                      }}
-                      className="mt-6 space-y-4"
+
+                    <h3 className="mt-6 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F3F1ED]">
+                      Brief your edit.
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+                      Drop your idea below and hit send—it opens straight in WhatsApp.
+                    </p>
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const whatsappNumber = '8801XXXXXXXXX'; // Replace with your WhatsApp number (no + or spaces)
+                      const text = encodeURIComponent(
+                        `Hi Abid,\n\n${inquiryForm.brief}`
+                      );
+                      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+                    }}
+                    className="mt-7 flex flex-col gap-5"
+                  >
+                    <textarea
+                      rows={5}
+                      required
+                      value={inquiryForm.brief}
+                      onChange={(e) =>
+                        setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
+                      }
+                      placeholder="Short-form reels, long-form video, timeline, or links..."
+                      className="w-full resize-none border border-[#F3F1ED]/15 bg-[#111111]/80 p-4 text-sm leading-relaxed text-[#F3F1ED] placeholder:text-[#999999]/60 focus:border-[#F3F1ED] focus:bg-[#111111] focus:outline-none transition-colors"
+                    />
+
+                    <button
+                      type="submit"
+                      className="group flex w-full items-center justify-between border border-[#F3F1ED] bg-[#F3F1ED] px-6 py-4 font-mono text-xs font-medium tracking-[0.2em] text-[#080808] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-transparent hover:text-[#F3F1ED] cursor-pointer"
                     >
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          YOUR NAME / STUDIO
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={inquiryForm.name}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, name: e.target.value }))
-                          }
-                          placeholder="Name or Production House"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          EMAIL ADDRESS
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={inquiryForm.email}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, email: e.target.value }))
-                          }
-                          placeholder="you@domain.com"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          TELL ME ABOUT YOUR VIDEO
-                        </label>
-                        <textarea
-                          rows={4}
-                          required
-                          value={inquiryForm.brief}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
-                          }
-                          placeholder="What kind of video do you need edited and when do you need it?"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        className="flex w-full items-center justify-center gap-2 border border-[#F3F1ED] bg-[#F3F1ED] py-3.5 font-mono text-xs tracking-[0.2em] text-[#080808] hover:bg-transparent hover:text-[#F3F1ED] transition-colors uppercase cursor-pointer"
-                      >
-                        <Send className="h-3.5 w-3.5" />
-                        <span>SEND MESSAGE</span>
-                      </button>
-                    </form>
-                  )}
+                      <span>START WHATSAPP CHAT</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </button>
+                  </form>
                 </div>
               </div>
 
