@@ -256,12 +256,9 @@ const PORTFOLIO_CONFIG = {
       role: 'Lead Editor & Sound Designer',
       aspectRatio: '16:9',
       techniques: ['Narrative Pacing', 'Sound Design', 'Rhythmic Montage', 'Color Grading'],
-      thumbnailUrl:
-        'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=85',
-      previewVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-heights-in-a-sunset-26070-large.mp4',
-      fullVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-heights-in-a-sunset-26070-large.mp4',
+ thumbnailUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469830/Long_01.jpg',
+      previewVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469830/Long_01.mp4',
+      fullVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469830/Long_01.mp4',
       shortDescription:
         '[Placeholder description: A widescreen long-form visual piece built around deliberate narrative pacing, architectural framing, and immersive sound design.]',
       introduction:
@@ -294,12 +291,9 @@ const PORTFOLIO_CONFIG = {
       role: 'Offline & Online Editor',
       aspectRatio: '16:9',
       techniques: ['Story Architecture', 'L-Cuts & J-Cuts', 'Film Grain Grade', 'Stem Mixing'],
-      thumbnailUrl:
-        'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1600&q=85',
-      previewVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4',
-      fullVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4',
+      thumbnailUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469913/Long_02.jpg',
+      previewVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469913/Long_02.mp4',
+      fullVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469913/Long_02.mp4',
       shortDescription:
         '[Placeholder description: A character-driven widescreen documentary & narrative cut crafted with subtle tension and naturalistic pacing.]',
       introduction:
@@ -332,12 +326,9 @@ const PORTFOLIO_CONFIG = {
       role: 'Editor & Sound Designer',
       aspectRatio: '9:16',
       techniques: ['Speed Ramping', 'Whip Transitions', 'SFX Layering'],
-      thumbnailUrl:
-        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85',
-      previewVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-man-dancing-under-changing-lights-1240-large.mp4',
-      fullVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-man-dancing-under-changing-lights-1240-large.mp4',
+thumbnailUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_01.jpg',
+      previewVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_01.mp4',
+      fullVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_01.mp4',
       shortDescription:
         '[Vertical Reel 01: High-retention 9:16 edit engineered with percussive cuts and tactile sound risers.]',
       introduction:
@@ -370,12 +361,9 @@ const PORTFOLIO_CONFIG = {
       role: 'Editor & Colorist',
       aspectRatio: '9:16',
       techniques: ['Kinetic Typography', 'Match Cuts', 'Halation Grade'],
-      thumbnailUrl:
-        'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=85',
-      previewVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4',
-      fullVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4',
+     thumbnailUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469955/Reel_02.jpg',
+      previewVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469955/Reel_02.mp4',
+      fullVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469955/Reel_02.mp4',
       shortDescription:
         '[Vertical Reel 02: Fast-paced 9:16 visual storytelling blending minimal kinetic titles with fluid camera movement.]',
       introduction:
@@ -408,12 +396,9 @@ const PORTFOLIO_CONFIG = {
       role: 'Editor & Motion Designer',
       aspectRatio: '9:16',
       techniques: ['Rhythmic Montage', 'Sound Risers', 'Film Contrast'],
-      thumbnailUrl:
-        'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=85',
-      previewVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4',
-      fullVideoUrl:
-        'https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4',
+      thumbnailUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_03.jpg',
+      previewVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_03.mp4',
+      fullVideoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/v1798469946/Reel_03.mp4',
       shortDescription:
         '[Vertical Reel 03: Atmospheric 9:16 montage showcasing sharp cut timing, texture, and dynamic audio.]',
       introduction:
