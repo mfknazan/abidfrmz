@@ -558,7 +558,7 @@ function EditableText({
             e.stopPropagation();
             setOpen(false);
           }}
-          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-[#080808]/85 backdrop-blur-md p-0 sm:p-4"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-[#080808]/85 p-0 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -690,7 +690,7 @@ function MediaReplaceModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[125] flex items-end sm:items-center justify-center bg-[#080808]/85 backdrop-blur-md p-0 sm:p-4"
+      className="fixed inset-0 z-[125] flex items-end sm:items-center justify-center bg-[#080808]/85 p-0 sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -931,7 +931,7 @@ function CustomCursor({ cursorLabel }) {
         ref={ringRef}
         className={`fixed top-0 left-0 flex items-center justify-center transition-all duration-300 ease-out ${
           hasLabel
-            ? '-ml-14 -mt-5 h-10 w-28 border border-[#F3F1ED]/70 bg-[#080808]/90 backdrop-blur-md'
+            ? '-ml-14 -mt-5 h-10 w-28 border border-[#F3F1ED]/70 bg-[#080808]/90'
             : '-ml-5 -mt-5 h-10 w-10 rounded-full border border-[#F3F1ED]/30'
         }`}
       >
@@ -1266,7 +1266,7 @@ function CinemaVideoPlayer({
       {/* Center Play Trigger when Paused */}
       {!isPlaying && !hasError && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center border border-[#F3F1ED]/50 bg-[#080808]/75 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+          <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center border border-[#F3F1ED]/50 bg-[#080808]/75 transition-transform duration-500 group-hover:scale-110">
             <Play className="h-6 w-6 sm:h-7 sm:w-7 text-[#F3F1ED] fill-[#F3F1ED] ml-1" />
           </div>
         </div>
@@ -1277,7 +1277,7 @@ function CinemaVideoPlayer({
         onClick={(e) => e.stopPropagation()}
         onMouseEnter={() => setCursorLabel?.('')}
         onMouseLeave={() => setCursorLabel?.(isPlaying ? 'PAUSE' : 'PLAY REEL')}
-        className={`absolute bottom-0 inset-x-0 flex flex-col gap-3 bg-[#080808]/90 backdrop-blur-md border-t border-[#F3F1ED]/15 px-4 py-3 sm:px-6 sm:py-4 transition-opacity duration-300 ${
+        className={`absolute bottom-0 inset-x-0 flex flex-col gap-3 bg-[#080808]/90 border-t border-[#F3F1ED]/15 px-4 py-3 sm:px-6 sm:py-4 transition-opacity duration-300 ${
           isPlaying && !isHovered ? 'opacity-0 sm:opacity-0' : 'opacity-100'
         }`}
       >
@@ -1712,7 +1712,7 @@ function CaseStudyView({
   return (
     <div className="min-h-screen bg-[#080808] text-[#F3F1ED] pb-24">
       {/* Sticky Case Study Navigation Bar */}
-      <div className="sticky top-0 z-40 border-b border-[#F3F1ED]/12 bg-[#080808]/90 backdrop-blur-md">
+      <div className="sticky top-0 z-40 border-b border-[#F3F1ED]/12 bg-[#080808]/90">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-10 py-4">
           <button
             type="button"
@@ -2443,7 +2443,7 @@ function App() {
       )}
 
       {/* Sticky Editorial Top Navigation */}
-      <header className="sticky top-0 z-50 border-b border-[#F3F1ED]/12 bg-[#080808]/88 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#F3F1ED]/12 bg-[#080808]/88">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-10 py-4">
           {/* Top-Left Studio Wordmark Only (ABID FRMZ) */}
           <button
@@ -3028,7 +3028,7 @@ function App() {
       {editingSocialIndex !== null && config.socials[editingSocialIndex] && (
         <div
           onClick={() => setEditingSocialIndex(null)}
-          className="fixed inset-0 z-[125] flex items-end sm:items-center justify-center bg-[#080808]/85 backdrop-blur-md p-0 sm:p-4"
+          className="fixed inset-0 z-[125] flex items-end sm:items-center justify-center bg-[#080808]/85 p-0 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
