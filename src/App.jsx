@@ -167,9 +167,9 @@ const PORTFOLIO_CONFIG = {
   location: 'AVAILABLE WORLDWIDE / REMOTE',
   email: 'abidfrmz@gmail.com', // Replace with your actual email address
   socials: [
-    { label: 'INSTAGRAM', handle: '@abidfrmz', url: 'https://www.instagram.com/abidfrmz' },
-    { label: 'FACEBOOK', handle: 'Abid Khan', url: 'https://www.facebook.com/abid.frmz' },
-    { label: 'TWITTER', handle: '@abidfrmz', url: 'https://x.com/abidfrmz' }
+    { label: 'INSTAGRAM', url: 'https://www.instagram.com/abidfrmz' },
+    { label: 'FACEBOOK', url: 'https://www.facebook.com/abid.frmz' },
+    { label: 'TWITTER', url: 'https://x.com/abidfrmz' }
   ],
   profileImage: './Image 01.jpg', // Your uploaded studio portrait (Image 01.jpg)
   biography:
