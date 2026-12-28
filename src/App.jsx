@@ -2946,56 +2946,19 @@ function App() {
                     </button>
                   </div>
 
-                  {/* Social Accounts (Instagram, Facebook & Twitter) */}
-                  <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[#F3F1ED]/12 pt-8">
-                    {config.socials.map((soc, idx) => (
-                      <div
+     {/* Social Accounts (Instagram, Facebook & Twitter) */}
+                  <div className="mt-12 flex flex-wrap gap-4 border-t border-[#F3F1ED]/12 pt-8">
+                    {config.socials.map((soc) => (
+                      <a
                         key={soc.label}
-                        className={`group ${
-                          isEditMode
-                            ? 'border border-dashed border-[#F3F1ED]/35 bg-[#080808]/60 p-4'
-                            : ''
-                        }`}
+                        href={soc.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex items-center gap-4 border border-[#F3F1ED]/25 bg-[#080808] px-6 py-4 font-display text-lg font-bold text-[#F3F1ED] uppercase transition-all duration-300 hover:-translate-y-1 hover:border-[#F3F1ED] hover:bg-[#F3F1ED] hover:text-[#080808]"
                       >
-                        <span className="block font-mono text-[10px] tracking-[0.22em] text-[#999999]">
-                          {soc.label}
-                        </span>
-                        {isEditMode ? (
-                          <div className="mt-2 flex flex-col gap-2.5">
-                            <span className="font-mono text-xs text-[#F3F1ED] break-all">
-                              {soc.handle}
-                            </span>
-                            <span className="font-mono text-[10px] text-[#999999] break-all">
-                              {soc.url}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingSocialIndex(idx);
-                                setSocialDraft({ handle: soc.handle, url: soc.url });
-                              }}
-                              className="mt-1 inline-flex items-center justify-center gap-1.5 border border-[#F3F1ED] bg-[#F3F1ED] px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-[#080808] hover:bg-transparent hover:text-[#F3F1ED] transition-colors uppercase cursor-pointer"
-                            >
-                              <Pencil className="h-3 w-3" />
-                              <span>EDIT HANDLE & LINK</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <a
-                            href={
-                              soc.url && !/^https?:\/\//i.test(soc.url)
-                                ? `https://${soc.url}`
-                                : soc.url
-                            }
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-1 inline-flex items-center gap-1 font-mono text-xs tracking-[0.12em] text-[#F3F1ED] hover:text-[#C7C7C7]"
-                          >
-                            <span>{soc.handle}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
+                        <span>{soc.label}</span>
+                        <ArrowUpRight className="h-5 w-5" />
+                      </a>
                     ))}
                   </div>
                 </div>
