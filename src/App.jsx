@@ -2964,100 +2964,63 @@ function App() {
                 </div>
 
                 {/* Quick Project Brief Form */}
+                {/* Quick WhatsApp Message Box */}
                 <div className="lg:col-span-5 border border-[#F3F1ED]/15 bg-[#080808] p-6 sm:p-8">
                   <span className="font-mono text-xs tracking-[0.22em] text-[#999999] uppercase">
-                    SEND A MESSAGE
+                    MESSAGE ON WHATSAPP
                   </span>
 
-                  {inquirySent ? (
-                    <div className="mt-8 border border-[#F3F1ED]/25 p-6">
-                      <p className="font-display text-xl font-bold text-[#F3F1ED]">
-                        Message Ready for {config.fullName}
-                      </p>
-                      <p className="mt-2 text-sm text-[#999999]">
-                        Your email app has been opened, or you can email{' '}
-                        <span className="text-[#F3F1ED]">{config.email}</span> directly.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setInquirySent(false)}
-                        className="mt-5 border border-[#F3F1ED]/30 px-4 py-2 font-mono text-xs tracking-[0.18em] text-[#F3F1ED] cursor-pointer"
-                      >
-                        SEND ANOTHER MESSAGE
-                      </button>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const whatsappNumber = '88011346967386'; // Replace with your WhatsApp number (no + or spaces)
+                      const text = encodeURIComponent(
+                        `Hi Abid, I'm ${inquiryForm.name || 'a client'}.\n\nProject details: ${inquiryForm.brief}`
+                      );
+                      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+                    }}
+                    className="mt-6 space-y-4"
+                  >
+                    <div>
+                      <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
+                        YOUR NAME / STUDIO
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={inquiryForm.name}
+                        onChange={(e) =>
+                          setInquiryForm((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                        placeholder="Name or Production House"
+                        className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
+                      />
                     </div>
-                  ) : (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const subject = encodeURIComponent(
-                          `Editing Inquiry from ${inquiryForm.name || 'Client'}`
-                        );
-                        const body = encodeURIComponent(
-                          `Name: ${inquiryForm.name}\nEmail: ${inquiryForm.email}\n\nProject Brief:\n${inquiryForm.brief}`
-                        );
-                        window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
-                        setInquirySent(true);
-                      }}
-                      className="mt-6 space-y-4"
+
+                    <div>
+                      <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
+                        TELL ME ABOUT YOUR VIDEO
+                      </label>
+                      <textarea
+                        rows={4}
+                        required
+                        value={inquiryForm.brief}
+                        onChange={(e) =>
+                          setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
+                        }
+                        placeholder="What kind of video do you need edited and when do you need it?"
+                        className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="flex w-full items-center justify-center gap-2 border border-[#F3F1ED] bg-[#F3F1ED] py-3.5 font-mono text-xs tracking-[0.2em] text-[#080808] hover:bg-transparent hover:text-[#F3F1ED] transition-colors uppercase cursor-pointer"
                     >
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          YOUR NAME / STUDIO
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={inquiryForm.name}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, name: e.target.value }))
-                          }
-                          placeholder="Name or Production House"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          EMAIL ADDRESS
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={inquiryForm.email}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, email: e.target.value }))
-                          }
-                          placeholder="you@domain.com"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block font-mono text-[10px] tracking-[0.2em] text-[#999999] uppercase">
-                          TELL ME ABOUT YOUR VIDEO
-                        </label>
-                        <textarea
-                          rows={4}
-                          required
-                          value={inquiryForm.brief}
-                          onChange={(e) =>
-                            setInquiryForm((prev) => ({ ...prev, brief: e.target.value }))
-                          }
-                          placeholder="What kind of video do you need edited and when do you need it?"
-                          className="mt-1.5 w-full border border-[#F3F1ED]/15 bg-[#111111] px-4 py-3 text-sm text-[#F3F1ED] focus:border-[#F3F1ED] focus:outline-none"
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        className="flex w-full items-center justify-center gap-2 border border-[#F3F1ED] bg-[#F3F1ED] py-3.5 font-mono text-xs tracking-[0.2em] text-[#080808] hover:bg-transparent hover:text-[#F3F1ED] transition-colors uppercase cursor-pointer"
-                      >
-                        <Send className="h-3.5 w-3.5" />
-                        <span>SEND MESSAGE</span>
-                      </button>
-                    </form>
-                  )}
+                      <Send className="h-3.5 w-3.5" />
+                      <span>SEND ON WHATSAPP</span>
+                    </button>
+                  </form>
                 </div>
               </div>
 
