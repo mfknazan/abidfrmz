@@ -2519,18 +2519,6 @@ function App() {
               CONTACT
             </button>
 
-            <button
-              type="button"
-              onClick={() => setIsEditMode((prev) => !prev)}
-              className={`flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase transition-colors cursor-pointer ${
-                isEditMode
-                  ? 'border-[#F3F1ED] bg-[#F3F1ED] text-[#080808]'
-                  : 'border-[#F3F1ED]/30 bg-[#111111] text-[#F3F1ED] hover:border-[#F3F1ED]'
-              }`}
-            >
-              <Pencil className="h-3 w-3" />
-              <span>{isEditMode ? 'DONE' : 'EDIT SITE'}</span>
-            </button>
           </nav>
         </div>
 
@@ -2841,16 +2829,6 @@ function App() {
                       </div>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => setProfileModalOpen(true)}
-                      className={`absolute bottom-4 right-4 flex items-center gap-2 border border-[#F3F1ED] bg-[#080808]/90 px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] text-[#F3F1ED] hover:bg-[#F3F1ED] hover:text-[#080808] transition-all cursor-pointer ${
-                        isEditMode ? 'opacity-100' : 'opacity-85 sm:opacity-0 sm:hover:opacity-100'
-                      }`}
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>REPLACE PHOTO</span>
-                    </button>
                   </div>
                 </div>
 
