@@ -1,14 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
-import { getFirestore, doc, setDoc, onSnapshot } from 'firebase/firestore';
-
-const firebaseConfig =
-  typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-const firebaseApp = firebaseConfig ? initializeApp(firebaseConfig) : null;
-const auth = firebaseApp ? getAuth(firebaseApp) : null;
-const db = firebaseApp ? getFirestore(firebaseApp) : null;
-const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
 /**
  * INLINE STUDIO VECTOR ICONS
@@ -563,16 +553,14 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
  * MAIN APPLICATION: ABID FRMZ PORTFOLIO
  */
 function App() {
-  const [user, setUser] = useState(null);
   const [config, setConfig] = useState(PORTFOLIO_CONFIG);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [activeVideoId, setActiveVideoId] = useState(null);
   const scrollBarRef = useRef(null);
 
-  const [heroHeadline, setHeroHeadline] = useState('I make every frame matter.');
-  const [heroSubtext, setHeroSubtext] = useState(
-    'Creative Video Editor crafting visual stories through rhythm, emotion and precision.'
-  );
+  const heroHeadline = 'I make every frame matter.';
+  const heroSubtext =
+    'Creative Video Editor crafting visual stories through rhythm, emotion and precision.';
 
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileLoadError, setProfileLoadError] = useState(false);
@@ -580,65 +568,25 @@ function App() {
   const [inquiryBrief, setInquiryBrief] = useState('');
 
   useEffect(() => {
-    if (!auth) return;
-    const initAuth = async () => {
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-      } catch (err) {
-        console.error('Auth initialization error:', err);
+    try {
+      const savedImg = localStorage.getItem('abid_profile_image');
+      if (savedImg) {
+        setConfig((prev) => ({ ...prev, profileImage: savedImg }));
       }
-    };
-    initAuth();
-    return onAuthStateChanged(auth, setUser);
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
-  useEffect(() => {
-    if (!user || !db) return;
-    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_settings', 'main');
-    return onSnapshot(
-      docRef,
-      (snapshot) => {
-        if (!snapshot.exists()) return;
-        const data = snapshot.data();
-        if (typeof data.heroHeadline === 'string') setHeroHeadline(data.heroHeadline);
-        if (typeof data.heroSubtext === 'string') setHeroSubtext(data.heroSubtext);
-        if (data.configJson) {
-          try {
-            const parsed = JSON.parse(data.configJson);
-            if (parsed.profileImage) {
-              setConfig((prev) => ({ ...prev, profileImage: parsed.profileImage }));
-            }
-          } catch (e) {
-            console.error('Failed to parse saved config:', e);
-          }
-        }
-      },
-      (error) => console.error('Firestore read error:', error)
-    );
-  }, [user]);
-
-  const updateProfileImage = useCallback(
-    async (newUrl) => {
-      setProfileLoadError(false);
-      setConfig((prev) => ({ ...prev, profileImage: newUrl }));
-      if (!user || !db) return;
-      try {
-        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_settings', 'main');
-        await setDoc(
-          docRef,
-          { configJson: JSON.stringify({ ...config, profileImage: newUrl }), updatedAt: Date.now() },
-          { merge: true }
-        );
-      } catch (err) {
-        console.error('Failed to save profile image:', err);
-      }
-    },
-    [user, config]
-  );
+  const updateProfileImage = useCallback((newUrl) => {
+    setProfileLoadError(false);
+    setConfig((prev) => ({ ...prev, profileImage: newUrl }));
+    try {
+      localStorage.setItem('abid_profile_image', newUrl);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   useEffect(() => {
     let ticking = false;
