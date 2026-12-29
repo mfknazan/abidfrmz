@@ -146,7 +146,6 @@ const PORTFOLIO_CONFIG = {
       id: 'project-01',
       number: '01',
       format: 'LONG-FORM',
-      title: '[LONG-FORM 01 — MONOLITH]',
       category: 'LONG-FORM',
       year: '2026',
       aspectRatio: '16:9',
@@ -157,7 +156,6 @@ const PORTFOLIO_CONFIG = {
       id: 'project-02',
       number: '02',
       format: 'LONG-FORM',
-      title: '[LONG-FORM 02 — STILLNESS IN MOTION]',
       category: 'LONG-FORM',
       year: '2026',
       aspectRatio: '16:9',
@@ -166,9 +164,8 @@ const PORTFOLIO_CONFIG = {
     },
     {
       id: 'project-03',
-      number: '03',
+      number: '01',
       format: 'REEL',
-      title: '[REEL 01 — KINETIC PULSE]',
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
@@ -177,9 +174,8 @@ const PORTFOLIO_CONFIG = {
     },
     {
       id: 'project-04',
-      number: '04',
+      number: '02',
       format: 'REEL',
-      title: '[REEL 02 — NOCTURNE CUT]',
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
@@ -188,9 +184,8 @@ const PORTFOLIO_CONFIG = {
     },
     {
       id: 'project-05',
-      number: '05',
+      number: '03',
       format: 'REEL',
-      title: '[REEL 03 — FRAME STUDY]',
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
@@ -565,11 +560,6 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
           </div>
         )}
       </div>
-
-      {/* Project Title */}
-      <h3 className="mt-4 font-display text-lg sm:text-xl font-bold tracking-tight text-[#F3F1ED]">
-        {project.title}
-      </h3>
     </article>
   );
 }
@@ -833,10 +823,10 @@ function App() {
             {(selectedCategory === 'ALL' || selectedCategory === 'LONG-FORM') &&
               longFormProjects.length > 0 && (
                 <div className="mt-12 sm:mt-14">
-                  <div className="mb-6 flex items-center justify-between">
-                    <span className="font-mono text-xs tracking-[0.24em] text-[#C7C7C7] uppercase">
-                      LONG-FORM ({String(longFormProjects.length).padStart(2, '0')})
-                    </span>
+                  <div className="mb-8 flex items-baseline justify-between">
+                    <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-[#F3F1ED] uppercase">
+                      LONG-FORM
+                    </h3>
                     <span className="font-mono text-[11px] tracking-[0.2em] text-[#999999]">
                       16:9
                     </span>
@@ -865,10 +855,10 @@ function App() {
                       : 'mt-12 sm:mt-14'
                   }
                 >
-                  <div className="mb-6 flex items-center justify-between">
-                    <span className="font-mono text-xs tracking-[0.24em] text-[#C7C7C7] uppercase">
-                      SHORT-FORM ({String(reelProjects.length).padStart(2, '0')})
-                    </span>
+                  <div className="mb-8 flex items-baseline justify-between">
+                    <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-[#F3F1ED] uppercase">
+                      SHORT-FORM
+                    </h3>
                     <span className="font-mono text-[11px] tracking-[0.2em] text-[#999999]">
                       9:16
                     </span>
