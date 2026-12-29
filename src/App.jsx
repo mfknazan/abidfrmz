@@ -652,9 +652,14 @@ function App() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-display text-lg sm:text-xl font-extrabold tracking-[-0.03em] text-[#F3F1ED] uppercase cursor-pointer"
+            className="cursor-pointer flex items-center"
+            aria-label={config.brandName}
           >
-            {config.brandName}
+            <img
+              src="/favicon.png"
+              alt={config.brandName}
+              className="h-9 w-9 object-contain"
+            />
           </button>
 
           <nav aria-label="Primary Navigation" className="flex items-center gap-4 sm:gap-8">
