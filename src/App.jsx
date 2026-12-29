@@ -101,7 +101,7 @@ const Link2 = ({ className }) => (
  * CENTRALIZED CONTENT & MEDIA CONFIGURATION
  */
 const PORTFOLIO_CONFIG = {
-  brandName: 'ABID FRMZ',
+  brandName: "Abid's Portfolio",
   fullName: 'Abid Khan',
   title: 'Creative Video Editor & Visual Storyteller',
   location: 'AVAILABLE WORLDWIDE / REMOTE',
@@ -550,7 +550,7 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
 }
 
 /**
- * MAIN APPLICATION: ABID FRMZ PORTFOLIO
+ * MAIN APPLICATION: ABID'S PORTFOLIO
  */
 function App() {
   const [config, setConfig] = useState(PORTFOLIO_CONFIG);
@@ -566,6 +566,10 @@ function App() {
   const [profileLoadError, setProfileLoadError] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [inquiryBrief, setInquiryBrief] = useState('');
+
+  useEffect(() => {
+    document.title = "Abid's Portfolio";
+  }, []);
 
   useEffect(() => {
     try {
