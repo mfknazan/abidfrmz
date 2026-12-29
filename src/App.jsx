@@ -343,7 +343,6 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
 
   const isReel = project.format === 'REEL' || project.aspectRatio === '9:16';
 
-  // Auto-pause this video when another video starts playing
   useEffect(() => {
     if (!isActive && videoRef.current && !videoRef.current.paused) {
       videoRef.current.pause();
@@ -367,7 +366,6 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // If browser blocks unmuted autoplay, retry muted
           video.muted = true;
           setIsMuted(true);
           video.play().catch(() => {});
@@ -391,11 +389,9 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
     const video = e.currentTarget;
     const ct = video.currentTime;
     const dur = video.duration;
-    // Direct DOM update for silky-smooth progress bar (zero React re-render lag)
     if (progressFillRef.current && dur > 0) {
       progressFillRef.current.style.width = `${(ct / dur) * 100}%`;
     }
-    // Only re-render React timer when the whole second changes
     const sec = Math.floor(ct);
     setDisplaySecond((prev) => (prev === sec ? prev : sec));
   }, []);
@@ -424,7 +420,6 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
       if (el.requestFullscreen) {
         el.requestFullscreen().catch(() => {});
       } else if (video?.webkitEnterFullscreen) {
-        // iOS Safari fallback
         video.webkitEnterFullscreen();
       }
     } else {
@@ -584,7 +579,6 @@ function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [inquiryBrief, setInquiryBrief] = useState('');
 
-  // Optional Firebase Auth & Firestore sync
   useEffect(() => {
     if (!auth) return;
     const initAuth = async () => {
@@ -646,7 +640,6 @@ function App() {
     [user, config]
   );
 
-  // Smooth rAF-throttled scroll progress bar (no React re-render on scroll)
   useEffect(() => {
     let ticking = false;
     const updateScroll = () => {
@@ -790,7 +783,7 @@ function App() {
           </div>
         </section>
 
-        {/* SELECTED WORK (Click videos to play directly — no separate page) */}
+        {/* SELECTED WORK */}
         <section
           id="work"
           className="border-t border-[#F3F1ED]/12 bg-[#080808] py-16 sm:py-24"
