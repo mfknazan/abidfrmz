@@ -124,7 +124,7 @@ const PORTFOLIO_CONFIG = {
   ],
   profileImage: './Image 01.jpg',
   biography:
-    '[BIOGRAPHY PLACEHOLDER — Replace with 2–3 concise sentences introducing Abid Khan, your background in visual storytelling, and the types of films, commercials, or visual narratives you shape in the edit suite.]',
+    "I see video editing as more than just putting clips together. It's about creating a mood, telling a story, and making every second count. I love experimenting with visuals, music, and pacing to create videos that people remember.",
   capabilities: [
     { index: '01', name: 'VIDEO EDITING', subtitle: 'OFFLINE & ONLINE ASSEMBLY' },
     { index: '02', name: 'VISUAL STORYTELLING', subtitle: 'NARRATIVE ARCHITECTURE' },
@@ -136,9 +136,10 @@ const PORTFOLIO_CONFIG = {
   ],
   software: [
     { name: 'ADOBE PREMIERE PRO' },
-    { name: 'DAVINCI RESOLVE STUDIO' },
     { name: 'ADOBE AFTER EFFECTS' },
-    { name: 'ADOBE AUDITION' }
+    { name: 'WONDERSHARE FILMORA' },
+    { name: 'ADOBE PHOTOSHOP' },
+    { name: 'ADOBE ILLUSTRATOR' }
   ],
   projects: [
     {
@@ -149,7 +150,8 @@ const PORTFOLIO_CONFIG = {
       category: 'LONG-FORM',
       year: '2026',
       aspectRatio: '16:9',
-      videoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/q_auto,f_auto/v1798469830/Long_01.mp4'
+      videoUrl:
+        'https://res.cloudinary.com/qtgbzmdc/video/upload/f_mp4,vc_h264,q_auto,c_limit,w_1280/v1798469830/Long_01.mp4'
     },
     {
       id: 'project-02',
@@ -159,7 +161,8 @@ const PORTFOLIO_CONFIG = {
       category: 'LONG-FORM',
       year: '2026',
       aspectRatio: '16:9',
-      videoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/q_auto,f_auto/v1798469913/Long_02.mp4'
+      videoUrl:
+        'https://res.cloudinary.com/qtgbzmdc/video/upload/f_mp4,vc_h264,q_auto,c_limit,w_1280/v1798469913/Long_02.mp4'
     },
     {
       id: 'project-03',
@@ -169,7 +172,8 @@ const PORTFOLIO_CONFIG = {
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
-      videoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/q_auto,f_auto/v1798469946/Reel_01.mp4'
+      videoUrl:
+        'https://res.cloudinary.com/qtgbzmdc/video/upload/f_mp4,vc_h264,q_auto,c_limit,w_720/v1798469946/Reel_01.mp4'
     },
     {
       id: 'project-04',
@@ -179,7 +183,8 @@ const PORTFOLIO_CONFIG = {
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
-      videoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/q_auto,f_auto/v1798469955/Reel_02.mp4'
+      videoUrl:
+        'https://res.cloudinary.com/qtgbzmdc/video/upload/f_mp4,vc_h264,q_auto,c_limit,w_720/v1798469955/Reel_02.mp4'
     },
     {
       id: 'project-05',
@@ -189,13 +194,14 @@ const PORTFOLIO_CONFIG = {
       category: 'REELS',
       year: '2026',
       aspectRatio: '9:16',
-      videoUrl: 'https://res.cloudinary.com/qtgbzmdc/video/upload/q_auto,f_auto/v1798469946/Reel_03.mp4'
+      videoUrl:
+        'https://res.cloudinary.com/qtgbzmdc/video/upload/f_mp4,vc_h264,q_auto,c_limit,w_720/v1798469946/Reel_03.mp4'
     }
   ]
 };
 
 /**
- * UTILITY: SMPTE TIMECODE FORMATTER (MM:SS)
+ * UTILITY: TIMECODE FORMATTER (MM:SS)
  */
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
@@ -324,27 +330,28 @@ function MediaReplaceModal({ isOpen, onClose, title, currentUrl = '', onApply })
 }
 
 /**
- * INLINE VIDEO PROJECT CARD (Click video to play/pause directly — no separate page)
+ * INLINE VIDEO PROJECT CARD (Click video to play/pause directly — mobile-optimized)
  */
 function ProjectVideoCard({ project, isActive, onActivate }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const progressRef = useRef(null);
+  const progressFillRef = useRef(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [displaySecond, setDisplaySecond] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showControls, setShowControls] = useState(false);
 
   const isReel = project.format === 'REEL' || project.aspectRatio === '9:16';
 
-  // Auto-pause this video when the user plays another one
+  // Auto-pause this video when another video starts playing
   useEffect(() => {
     if (!isActive && videoRef.current && !videoRef.current.paused) {
       videoRef.current.pause();
-      setIsPlaying(false);
     }
   }, [isActive]);
 
@@ -362,20 +369,17 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
 
     if (video.paused) {
       onActivate(project.id);
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If browser blocks unmuted autoplay, retry muted
           video.muted = true;
           setIsMuted(true);
-          video
-            .play()
-            .then(() => setIsPlaying(true))
-            .catch(() => {});
+          video.play().catch(() => {});
         });
+      }
     } else {
       video.pause();
-      setIsPlaying(false);
     }
   }, [onActivate, project.id]);
 
@@ -383,37 +387,55 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
     e.stopPropagation();
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
   }, []);
 
-  const handleScrub = useCallback(
-    (e) => {
-      e.stopPropagation();
-      const bar = progressRef.current;
-      const video = videoRef.current;
-      if (!bar || !video || !duration) return;
-      const rect = bar.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      video.currentTime = ratio * duration;
-      setCurrentTime(video.currentTime);
-    },
-    [duration]
-  );
+  const handleTimeUpdate = useCallback((e) => {
+    const video = e.currentTarget;
+    const ct = video.currentTime;
+    const dur = video.duration;
+    // Direct DOM update for silky-smooth progress bar (zero React re-render lag)
+    if (progressFillRef.current && dur > 0) {
+      progressFillRef.current.style.width = `${(ct / dur) * 100}%`;
+    }
+    // Only re-render React timer when the whole second changes
+    const sec = Math.floor(ct);
+    setDisplaySecond((prev) => (prev === sec ? prev : sec));
+  }, []);
+
+  const handleScrub = useCallback((e) => {
+    e.stopPropagation();
+    const bar = progressRef.current;
+    const video = videoRef.current;
+    if (!bar || !video || !video.duration) return;
+    const rect = bar.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    video.currentTime = ratio * video.duration;
+    if (progressFillRef.current) {
+      progressFillRef.current.style.width = `${ratio * 100}%`;
+    }
+    setDisplaySecond(Math.floor(video.currentTime));
+  }, []);
 
   const toggleFullscreen = useCallback((e) => {
     e.stopPropagation();
     const el = containerRef.current;
+    const video = videoRef.current;
     if (!el) return;
     if (!document.fullscreenElement) {
-      el.requestFullscreen?.().catch(() => {});
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (video?.webkitEnterFullscreen) {
+        // iOS Safari fallback
+        video.webkitEnterFullscreen();
+      }
     } else {
       document.exitFullscreen?.().catch(() => {});
     }
   }, []);
-
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
     <article className="flex flex-col">
@@ -445,7 +467,12 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
           playsInline
           preload="metadata"
           muted={isMuted}
-          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onPlay={() => {
+            setIsPlaying(true);
+            setHasStarted(true);
+          }}
+          onPause={() => setIsPlaying(false)}
+          onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
           onEnded={() => setIsPlaying(false)}
           className="h-full w-full object-cover"
@@ -469,8 +496,8 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
           </div>
         )}
 
-        {/* Simple Controls Bar (shown when paused or hovering while playing) */}
-        {(isPlaying || currentTime > 0) && (
+        {/* Controls Bar */}
+        {hasStarted && (
           <div
             onClick={(e) => e.stopPropagation()}
             className={`absolute bottom-0 inset-x-0 flex flex-col gap-2 bg-[#080808]/90 border-t border-[#F3F1ED]/15 px-3 py-2.5 transition-opacity duration-200 ${
@@ -485,14 +512,15 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
               aria-label="Video timeline scrubber"
               aria-valuemin={0}
               aria-valuemax={Math.round(duration)}
-              aria-valuenow={Math.round(currentTime)}
+              aria-valuenow={displaySecond}
               tabIndex={0}
               className="relative h-3 w-full flex items-center cursor-pointer"
             >
               <div className="h-[2px] w-full bg-[#F3F1ED]/25">
                 <div
+                  ref={progressFillRef}
                   className="h-full bg-[#F3F1ED]"
-                  style={{ width: `${progressPercent}%` }}
+                  style={{ width: '0%' }}
                 />
               </div>
             </div>
@@ -517,7 +545,7 @@ function ProjectVideoCard({ project, isActive, onActivate }) {
                   {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                 </button>
                 <span className="font-mono text-[10px] tracking-[0.12em] text-[#999999]">
-                  {formatTime(currentTime)} / {formatTime(duration)}
+                  {formatTime(displaySecond)} / {formatTime(duration)}
                 </span>
               </div>
 
@@ -554,7 +582,7 @@ function App() {
   const [config, setConfig] = useState(PORTFOLIO_CONFIG);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [activeVideoId, setActiveVideoId] = useState(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollBarRef = useRef(null);
 
   const [heroHeadline, setHeroHeadline] = useState('I make every frame matter.');
   const [heroSubtext, setHeroSubtext] = useState(
@@ -628,16 +656,24 @@ function App() {
     [user, config]
   );
 
-  // Simple scroll progress indicator
+  // Smooth rAF-throttled scroll progress bar (no React re-render on scroll)
   useEffect(() => {
-    const onScroll = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (docHeight <= 0) {
-        setScrollProgress(0);
-        return;
+    let ticking = false;
+    const updateScroll = () => {
+      if (scrollBarRef.current) {
+        const docHeight =
+          document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct =
+          docHeight <= 0 ? 0 : Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        scrollBarRef.current.style.width = `${pct}%`;
       }
-      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -720,7 +756,7 @@ function App() {
 
         {/* Scroll Progress Line */}
         <div className="h-[1px] w-full bg-transparent">
-          <div className="h-full bg-[#F3F1ED]/70" style={{ width: `${scrollProgress}%` }} />
+          <div ref={scrollBarRef} className="h-full bg-[#F3F1ED]/70" style={{ width: '0%' }} />
         </div>
       </header>
 
