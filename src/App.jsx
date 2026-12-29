@@ -705,6 +705,9 @@ function App() {
         <section className="mx-auto max-w-[1440px] px-5 sm:px-10 pt-14 sm:pt-24 pb-16 sm:pb-24">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-4xl">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F3F1ED] uppercase mb-2">
+                    {config.fullName}
+                  </div>
               <p className="mb-5 font-mono text-xs tracking-[0.24em] text-[#999999] uppercase">
                 {config.title}
               </p>
